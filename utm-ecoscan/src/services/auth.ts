@@ -5,7 +5,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
   type User,
-  onAuthStateChanged, //Aqui llamamos una funcion tipo unsubscribe
+  onAuthStateChanged,
 } from "firebase/auth";
 
 

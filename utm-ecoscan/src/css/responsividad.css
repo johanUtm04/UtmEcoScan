@@ -1,0 +1,303 @@
+/* --- Desktop Grande (min-width: 1025px) --- */
+@media (min-width: 1025px) {
+  .main-container {
+    width: 80%;
+    padding: 20px;
+  }
+
+  .tabla-historial th,
+  .tabla-historial td {
+    padding: 10px;
+  }
+
+  .button-primary,
+  .button-secondary {
+    padding: 10px 20px;
+    width: auto;
+    display: inline-block;
+    margin-bottom: 0;
+  }
+}
+
+/* --- Laptop Pequeño / Tablet Horizontal (768px – 1024px) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .login-container-father {
+    width: 60vh;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .logo-login-register {
+    width: 180px;
+  }
+
+  .form-container {
+    padding: 0.8rem;
+  }
+
+  .title-login-register {
+    font-size: 1.4rem;
+  }
+
+  .button-login-google {
+    width: 95%;
+  }
+
+  .navbar-tablero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    font-size: 1.4rem;
+  }
+
+  .main-container-app {
+    padding: 0.5rem;
+  }
+
+  .message-welcome-user-container {
+    gap: 5px;
+  }
+
+  .img-user {
+    width: 35px;
+    height: 35px;
+  }
+
+  .buttonPM,
+  .buttonCO2,
+  .buttonTemp,
+  .buttonPruebas,
+  .buttonStop {
+    font-size: 1.2em;
+    padding: 0.5em 1.5em;
+  }
+
+  .date-input {
+    font-size: 0.9em;
+    padding: 0.4em 0.8em;
+  }
+
+  .button-search {
+    font-size: 0.9em;
+    padding: 0.3em 0.6em;
+  }
+
+  .logoUtm {
+    height: 40px;
+  }
+
+  table {
+    font-size: 0.9em;
+  }
+
+  .main-container {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .tabla-historial th,
+  .tabla-historial td {
+    padding: 6px;
+  }
+
+  .button-primary,
+  .button-secondary {
+    width: 100%;
+    padding: 8px 16px;
+    display: block;
+    margin-bottom: 10px;
+  }
+}
+
+/* --- Tablet Vertical (max-width: 768px) --- */
+@media (max-width: 768px) {
+  .login-container-father {
+    width: 50vh;
+  }
+
+  .logo-login-register {
+    width: 150px;
+  }
+
+  .title-login-register {
+    font-size: 1.2rem;
+  }
+
+  .label-login-register {
+    font-size: 0.9rem !important;
+  }
+
+  .main-container-app {
+    padding: 0.3rem;
+  }
+
+  .buttonPM,
+  .buttonCO2,
+  .buttonTemp,
+  .buttonPruebas,
+  .buttonStop {
+    font-size: 1em;
+    padding: 0.4em 1.2em;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .date-input {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .button-search {
+    width: 100%;
+    display: block;
+  }
+
+  .logoUtm {
+    height: 35px;
+  }
+
+  table {
+    font-size: 0.85em;
+  }
+}
+
+/* --- Móviles (max-width: 767px) --- */
+@media (max-width: 767px) {
+  .main-container {
+    width: 95%;
+    padding: 10px;
+    flex-direction: column;
+  }
+
+  .buttonPM,
+  .buttonCO2,
+  .buttonTemp,
+  .buttonPruebas,
+  .buttonStop,
+  .botonPM,
+  .botonCo2,
+  .botonTemperatura,
+  .botonPruebas,
+  .botonDetener {
+    font-size: 0.4em;
+    padding: 0.25em 0.8em;
+    width: 50%;
+    justify-content: center;
+  }
+
+  .buttonPM::after,
+  .buttonPM::before,
+  .buttonCO2::after,
+  .buttonCO2::before,
+  .buttonTemp::after,
+  .buttonTemp::before,
+  .buttonPruebas::after,
+  .buttonPruebas::before,
+  .buttonStop::after,
+  .buttonStop::before {
+    width: 6em;
+  }
+
+  .tabla-historial {
+    font-size: 0.8rem;
+    overflow-x: auto;
+    display: block;
+  }
+
+  .button-primary,
+  .button-secondary {
+    width: 100%;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .cards-container {
+    flex-direction: column;
+  }
+}
+
+/* --- Smartphone Pequeño (max-width: 480px) --- */
+@media (max-width: 480px) {
+  .login-container-father {
+    width: 90%;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .logo-login-register {
+    width: 120px;
+  }
+
+  .title-login-register {
+    font-size: 1rem;
+  }
+
+  .form-container {
+    padding: 0.5rem;
+  }
+
+  .button-login-google {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .input-login-register input {
+    font-size: 0.85rem;
+  }
+
+  .label-login-register {
+    font-size: 0.85rem !important;
+  }
+
+  .img-user {
+    width: 30px;
+    height: 30px;
+  }
+
+  .message-welcome-user-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .buttonPM,
+  .buttonCO2,
+  .buttonTemp,
+  .buttonPruebas,
+  .buttonStop {
+    font-size: 0.9em;
+    padding: 0.3em 1em;
+  }
+
+  .date-input {
+    font-size: 0.8em;
+  }
+
+  .button-search {
+    font-size: 0.8em;
+  }
+
+  .logoUtm {
+    height: 30px;
+  }
+
+  table {
+    font-size: 0.8em;
+  }
+
+  th,
+  td {
+    padding: 6px;
+  }
+}

@@ -1,28 +1,33 @@
-import "./App.css"; //Hoja de estilos--
-import { logout, LoadingBar, LoginPage, DashboardPage } from "./ui";//Importacion de componentes
-import { logo, logoTics, fondoTablero, sensorTemperatura, co2, particulas, utmLogo25, logoUniversidad } from "./assets";//Importacion de las imagenes
-import { usePreloadImages } from "./hooks/usePreloadImages"; //Importacion de Effectos--
+//🟢Importaciones 
+import { logout, LoadingBar, LoginPage, DashboardPage } from "./ui";
+import { logo, logoTics, fondoTablero, sensorTemperatura, co2, particulas, utmLogo25, logoUniversidad } from "./assets";
+import { usePreloadImages } from "./hooks/usePreloadImages";
 import { useAuthListener } from "./hooks/useUnsubscribe";
-
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
-  //Enlaze a useEffect de Pre-Cargar imgs--
-  usePreloadImages([logo, logo, logoTics, fondoTablero, sensorTemperatura, co2, particulas, utmLogo25, logoUniversidad]);
-  //Asignar Valores del AuthListener--
-  const {usuario, loading} = useAuthListener();
-  //Barra de carga superior--
-  if (loading) return <LoadingBar />;
-  //Funcion de firebase que se encarga de cerrar la sesion del usuario 
-  const handleLogout = () => {
-    logout();
-  };
+  //🟢Hooks/Constantes
+  usePreloadImages([logo, logoTics, fondoTablero, sensorTemperatura, co2, particulas, utmLogo25, logoUniversidad]);
+  const { usuario, loading } = useAuthListener();
 
-  //Renderizado en pantala, si hay usuario muestra x pantalla y si no, el login--
-  return usuario ? (
-    <DashboardPage user={usuario} onLogout={handleLogout} />
-  ) : (
-    <LoginPage />
+  if (loading) return <LoadingBar />;
+  const handleLogout = () => logout();
+  return (
+    <Router>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            //🟢Si el usuarios es positivo, mostramos la página principal de la aplicaion 'DashboardPage', si no, vamos al logeo
+            usuario ? (                     //🟢handleLogout es una funcion para cerrar sesion
+              <DashboardPage user={usuario} onLogout={handleLogout} />
+            ) : (
+              <LoginPage />  
+            )
+          }
+        />
+      </Routes>
+    </Router>
   );
 }
 
-//Exportacion del componente
 export default App;

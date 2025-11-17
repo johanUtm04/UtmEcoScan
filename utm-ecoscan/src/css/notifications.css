@@ -1,0 +1,90 @@
+.main-container-notificaciones-encabezado {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  padding: 10px 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.prueba {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  background: linear-gradient(90deg, #00bcd4, #00e5ff);
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.prueba:hover {
+  background: linear-gradient(90deg, #00e5ff, #00bcd4);
+}
+
+.subtitle1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold !important;
+  font-size: 1.2rem;
+  color: #0d1117;
+  background-color: #ffffff;
+  border-bottom: 2px solid #0d1117;
+  padding: 8px 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.header-notificaciones {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 40px !important;
+  padding: 5px 0;
+  align-items: center;
+}
+
+.body-notificaciones {
+  display: grid !important;
+  gap: 40px !important;
+  grid-template-columns: 1fr 40px 40px 40px 100px !important;
+  flex-wrap: wrap !important;
+}
+
+.button-read.MuiButton-root {
+  color: #4CAF50;
+  background-color: transparent !important;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.button-read.MuiButton-root:hover {
+  color: #2e7d32;
+}
+
+.button-NoRead.MuiButton-root {
+  color: #4800ff;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.button-NoRead.MuiButton-root:hover {
+  color: #6a00ff;
+}
+
+.img-notis {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  margin-right: 8px;
+}
+
+.notification-bell {
+  animation: ring 1s ease-in-out infinite;
+}
+@keyframes ring {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0); }
+}

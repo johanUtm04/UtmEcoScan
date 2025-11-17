@@ -1,8 +1,14 @@
-/* Importaciones */
-import { StrictMode } from 'react'  /* envoltorio(opcional) es recomendado por seguridad */
-import { createRoot } from 'react-dom/client' /* Funcion para iniciar aplicacion   */
-import './index.css' //Conexion con los estilos (css)
-import App from './App.tsx' /* Importacion del componente principal */
+import { StrictMode } from 'react'  
+import { createRoot } from 'react-dom/client' 
+import '../src/css/app.css'
+import '../src/css/loginRegister.css'
+import '../src/css/tablero.css'
+import '../src/css/footer.css'
+import '../src/css/notifications.css'
+import '../src/css/responsividad.css'
+
+import App from './App.tsx' 
+
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 createRoot(document.getElementById('root')!).render(

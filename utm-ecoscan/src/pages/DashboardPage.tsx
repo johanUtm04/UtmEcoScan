@@ -1,19 +1,16 @@
-import React from "react";
+//🟢Importaciones
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { Tablero } from "../ui";
+import { Tablero, type DashboardPageProps } from "../ui";
+import type { JSX } from "react";
 
-interface DashboardPageProps {
-  user: any;
-  onLogout: () => void;
-}
-
-const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout }) => (
+function DashboardPage ({ user, onLogout }: DashboardPageProps): JSX.Element {
+  return (
   <div className="main-container-tablero">
     <Navbar user={user} onLogout={onLogout} />
     <Tablero user={user} />
     <Footer />
   </div>
-);
+)};
 
 export default DashboardPage;

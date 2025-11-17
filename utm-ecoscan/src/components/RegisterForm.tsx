@@ -1,5 +1,4 @@
-//Refacterizacion (v1)
-//Importaciones
+//🟢Importaciones
 import React, { useState,useEffect } from "react";
 import { register } from "../services/auth";
 import { TextField, Button, Box, Typography} from "@mui/material";
@@ -7,8 +6,8 @@ import Checkbox from '@mui/material/Checkbox';
 import {FormControlLabel} from "@mui/material";
 import logo from "../assets/imgs/logoNegro2.png";
 
-//Declaramos el componente
 function RegisterForm () {
+//🟢hooks, importaciones
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
@@ -18,7 +17,7 @@ function RegisterForm () {
 
   //Constante para mensajes de errores
   const errores: Record<string, string> = {
-    "auth/email-already-in-use": "Este correo ya está registrado.",
+    "auth/email-already-in-use": "Este correo ya está registrado, selecciona otro",
     "auth/invalid-email": "El correo no es válido.",
     "auth/weak-password": "La contraseña es muy débil.",
   }; return errores[codigo] || "Ocurrió un error inesperado, intenta de nuevo.";}
@@ -30,7 +29,6 @@ function RegisterForm () {
     }
   },[]);
 
-  //Constante para recordar
   const handleLogin = () =>{
     if (checked) {
       localStorage.setItem("remember", "true");
@@ -51,15 +49,14 @@ const handleSubmit = async (e: React.FormEvent) => {
       await register(email, password);
       alert("¡Registro exitoso!");
     } catch (err: any) {
-      console.log('error: ', err)
       const code = err.code;
     if (code) {
     setError(msjError(code));
     console.log('el error exacto es:', error);
     }else{
-    setError("Ocurrió un error inesperado, intenta de nuevo."); }}};
+    setError("Ocurrió un error inesperado, intenta de nuevo."); }
+  }};
 
-//Dibujado del componente
 return (
 <Box className="login-container-father">
   <Box className="logo-container">
@@ -71,7 +68,6 @@ return (
       >Registrate
     </Typography>
     <form onSubmit={handleSubmit} className="form-container">
-      {/* Input Correo Electrónico */}
       <Typography className="label-login-register">
       Direccion de Correo Electrónico
       </Typography>
@@ -89,7 +85,6 @@ return (
         error={!email.includes("@") && email.length > 0}
         required
       />
-        {/* Input Contraseña */}
         <Typography variant="body1" className="label-login-register">
         Contraseña
         </Typography>
@@ -106,7 +101,6 @@ return (
         margin="normal"
         required
       />
-        {/* Input Repetir Contraseña */}
         <Typography variant="body1" className="label-login-register">
         Repetir Contraseña
         </Typography>

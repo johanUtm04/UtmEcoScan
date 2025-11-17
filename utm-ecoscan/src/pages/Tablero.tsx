@@ -1,67 +1,52 @@
-import {useState, Typography, GraficaSensor, Snackbar, Alert, useEffect} from "../ui";  //Importacion componentes--
-import "./Tablero.css" //Importacion de Hoja de estilos--
-import type {  TABLERO, SnackbarState} from "../ui";//Importacion de interfaces (type)--
+import {useState, Typography, GraficaSensor, Snackbar, Alert} from "../ui"; 
+import type {  TABLERO, SnackbarState} from "../ui";
 import {logoUniversidad} from "../assets/index";
 import { COLORES, SENSORES,} from "../constantes";
 import { useLecturas } from "../hooks/useLecturas";
 import {useConexionPlaca} from "../hooks/useConexionPlaca.ts"
+type SnackbarSeverity = 'success' | 'error' | 'info' | 'warning';
 
-
-//Inicio de Componente--
 function Tablero({user}: TABLERO){
-//Constantes--
-  const [sensorActivo, setSensorActivo] = useState("");
-  const [fechaSeleccionada, setFechaSeleccionada] = useState<Date | null>(null);
-  const { lecturas, buscarPorFecha } = useLecturas(user, sensorActivo, fechaSeleccionada);
-  const sensoresDisponibles = [SENSORES.PM25, SENSORES.TEMPERATURA]; // los que realmente tienes
+//🟢Estados
+const [sensorActivo, setSensorActivo] = useState("");
+const [fechaSeleccionada, setFechaSeleccionada] = useState<Date | null>(null);
+const sensoresDisponibles = [SENSORES.PM25, SENSORES.TEMPERATURA];
+const [detalleAbierto, setDetalleAbierto] = useState(false);
+const [lecturaSeleccionada, setLecturaSeleccionada] = useState<any | null>(null);
+const [snackbar2, setSnackbar2] = useState<SnackbarState>({
+    open: false,
+    message: "",
+    severity: "warning",
+});
 
-  const conectados = useConexionPlaca("http://192.168.1.97/data-json", sensoresDisponibles);
-  const [detalleAbierto, setDetalleAbierto] = useState(false);
-  const [lecturaSeleccionada, setLecturaSeleccionada] = useState<any | null>(null);
+//🟢hooks
+const { lecturas, buscarPorFecha } = useLecturas(user, sensorActivo, fechaSeleccionada);
+const conectados = useConexionPlaca("http://192.168.1.97/data-json", sensoresDisponibles); //🟢🟢🟢🟢
 
-  // Funciones para abrir/cerrar modal
-  const abrirModal = (lectura: any) => {
-    setLecturaSeleccionada(lectura);
+//🟢Helper
+const showSnackbar2 = (message: string, severity: SnackbarSeverity, customColor?: string ) => {
+    setSnackbar2({ open: true, message, severity, customColor});
+};
+
+//🟢Handlers
+const abrirModal = (lectura: any) => {
+    setLecturaSeleccionada(lectura);  
     setDetalleAbierto(true);
-  };
-  const cerrarModal = () => {
+};
+const cerrarModal = () => {
     setDetalleAbierto(false);
     setLecturaSeleccionada(null);
-  };
-useEffect(() => {
-  const intervalId = setInterval(() => {
-  }, 5000);
-  return () => {
-    clearInterval(intervalId);
-  };
-}, []);
-
-//const lecturasFiltradas = lecturas.filter((l) => l.sensor === sensorActivo);
-const [snackbar2, setSnackbar2] = useState<SnackbarState>({
-  open: false,
-  message: "",
-  severity: "warning",
-});
-const showSnackbar2 = (message: string, severity: SnackbarSeverity, customColor?: string ) => {
-  setSnackbar2({ open: true, message, severity, customColor});
 };
-const [,setSnackbarOpen] = useState(false);
-const [,setSnackbarMessage] = useState("");
-const showSnackbar = (message: string) =>{
-  setSnackbarMessage(message);
-  setSnackbarOpen(true);
+
+function recargarPagina(): void {
+  window.location.reload();
 }
-
-
 //Types: Sirve para definir alias de tipos(strings literales, uniones, tuplas)
-type SnackbarSeverity = 'success' | 'error' | 'info' | 'warning';
+
 return (
-  //Div principal: 
   <div style={{ padding: "20px"}}>
-    {/* Div de mensaja de bienvenida */}
     <div className="msj-welcome-container">
       <div style={{display:"flex", justifyContent: "center"}}>
-
       <h1>Bienvenido</h1>
       <button className="buttonReset" onClick={() => {
       recargarPagina()
@@ -87,7 +72,6 @@ return (
         onClick={() => window.open("https://ut-morelia.edu.mx/", "_blank")} />
       </p>
     </div>
-    {/* Consultar por fecha 1.- */}
     <div>
       <div
       style={{
@@ -104,7 +88,7 @@ return (
       marginBottom:"10px"  , borderBottom: "2px solid" + COLORES.utm, borderRadius: "10px", paddingBottom: "10px"}}>
         
       <button className="botonPM" onClick={() => {
-        showSnackbar2("Leyendo Partículas 2.5", "info", "#1de4f7" );  // tipo informativo
+        showSnackbar2("Leyendo Partículas 2.5", "info", "#1de4f7" );  
         setSensorActivo(SENSORES.PM25);
       }}>
         PM2.5
@@ -133,7 +117,6 @@ return (
       </button> 
 <button className="buttonStop" onClick={() => {
   setSensorActivo("");
-  showSnackbar("-Deteniendo Simulaciones-"); 
 }}>
   Detener Lecturas
 </button>
@@ -323,12 +306,6 @@ return (
   </div>
   
 );
-function recargarPagina(): void {
-  window.location.reload();
-}
-
-// Llamar a la función para recargar la página
-recargarPagina();
 
 };
 

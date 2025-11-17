@@ -1,0 +1,157 @@
+.button-registerLogin {
+  width: 100% !important;
+  appearance: none;
+  border: 1px solid rgba(27, 31, 35, .15);
+  border-radius: 6px;
+  box-shadow: rgba(27, 31, 35, .1) 0 1px 0;
+  box-sizing: border-box;
+  color: #000000 !important;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 7px;
+  font-weight: 100;
+  line-height: 10px;
+  padding: 6px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: middle;
+  white-space: nowrap;
+  background-color: #21e5f7 !important;
+  font-weight: bold !important;
+}
+
+.button-registerLogin:focus:not(:focus-visible):not(.focus-visible) {
+  box-shadow: none;
+  outline: none;
+}
+
+.button-registerLogin:hover {
+  background-color: #17b8c1 !important;
+}
+
+.button-registerLogin:focus {
+  box-shadow: rgba(46, 164, 79, .4) 0 0 0 3px;
+  outline: none;
+}
+
+.button-registerLogin:disabled {
+  background-color: #94d3a2;
+  border-color: rgba(27, 31, 35, .1);
+  color: rgba(255, 255, 255, .8);
+  cursor: default;
+}
+
+.button-registerLogin:active {
+  background-color: #298e46;
+  box-shadow: rgba(20, 70, 32, .2) 0 1px 0 inset;
+}
+
+.input-login-register .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+  border-color: #abb4b4ff;
+}
+
+.input-login-register .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #00bcd4;
+}
+
+.input-login-register .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #00bcd4;
+}
+
+.input-login-register input {
+  color: rgb(255, 255, 255);
+}
+
+.input-login-register label {
+  color: #abb4b4ff;
+}
+
+.login-container-father {
+  width: 70vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 2rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.logo-container{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.logo-login-register{
+  width: 200px;
+  height: auto;
+}
+
+.title-login-register{
+  text-align: center;
+  color: white;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+
+.form-container{
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.label-login-register {
+  text-align: left !important;
+  color: white;
+  margin-bottom: -15px !important;
+  font-size: 1rem !important;
+  font-weight: 530 !important;
+}
+
+.title-login-google{
+  display: flex;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.button-login-google {
+  width: 90%;
+  margin: 16px auto 0;
+  text-transform: none;
+  font-weight: bold!important;
+  color: white !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #00bcd4 !important;
+}
+
+.button-login-google:hover {
+  background-color: #1de4f7;
+  border-color: r#1de4f7;
+  color: rgb(0, 0, 0) !important;
+}
+
+.button-alternar-login-register{
+  background-color: #1de4f7 !important ;
+  font-weight: 400;
+  color: black !important;
+  font-weight: bolder !important;
+  border: 3px solid blue;
+}
+
+.button-alternar-login-register{
+    background-color: #1de4f7 !important;
+}

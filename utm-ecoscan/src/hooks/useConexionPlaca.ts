@@ -1,65 +1,65 @@
 import { useState, useEffect } from "react";
-
-/*
-useConexionPlaca <__>
-Este se trata de un hook que revisa cada x segundos si la placa esta conectada
-y devuelve un estado booleano 'concetado' recibe url esp32 y lista de sensores
-la intencion es que el usuario sepa cuando la placa este conectada al sitio.
-*/
-
+import { guardarLectura } from "../hooks/useGuardarLectura";
+import { SENSORES } from "../constantes";
 
 //INICIA LA FUNCION
-export const useConexionPlaca = (url: string, sensores: string[], intervaloMs: number = 3000) => {  //, le pasamos el url, la lista de sensores y un intervalo
-    //Contantes de estado  
-        //Variables de estado, que | esta parte de ts es un obj donde cada string, tendra un valor booleano
-        //Algo asi:
-/*             {
-temp: true,
-hum: false,
-co2: true
-}
-*/
+export const useConexionPlaca = (url: string, sensores: string[], intervaloMs: number = 5000) => {  //, le pasamos el url, la lista de sensores y un intervalo
+
+    //Constante encargada de Verificar si hay Sensores conectados
     const [conectados, setConectados] = useState<Record<string, boolean>>(
-        sensores.reduce((acc,s) => ({...acc, [s]: false}),{})   //Convertimos un array en un solo valor, construye un valor acumulado
+        sensores.reduce((acc,s) => ({...acc, [s]: false}),{})   
     );
 
-    //Funcuion para verifucar que la placa este conectada
-        const verificarConexion = async() =>{
-            if (!url || url.trim() === "") {
-                //Si la url esta vacia, coloca todos en vacio dentro de sensores
+    //Funcuion para verificar conexion con la placa cada 5 segundos
+    const verificarConexion = async() =>{
+        if (!url || url.trim() === "") {
+            //Si la url esta vacia, coloca todos en vacio dentro de sensores
             setConectados(sensores.reduce((acc, s)=>({...acc, [s]: false}),{}));
             return;
         }
 
         try {
-            const resp = await fetch (url, {method: "GET"});
-
+            //Lectura simulada, borrar--
+/*             const sensores = [SENSORES.CO2, SENSORES.TEMPERATURA, SENSORES.PM25];
+            const dataSimulada = {
+                sensor: sensores[Math.floor(Math.random() * sensores.length)],
+                valor: Math.floor(Math.random() * 10000),
+            }; */
+            const respuesta = await fetch (url, {method: "GET"});
             //Si se toma algo del fetch, lo mostramos en consola
-                if (resp) {console.log("estamos ok")}
+            if (respuesta) {console.log("estamos ok")}
 
-                const data = await resp.json(); //Los formamos en un objeto json
-                //Aqui creamos una variable con arreglos y seran booleanos
-                const nuevoEstado: Record<string, boolean> = {};
-                //Lo recorremos cada uno de estos
-                sensores.forEach ((s) =>{
-                    nuevoEstado[s] = data[s] !== true  //Si hay un valor, encendido
-                });
-                setConectados(nuevoEstado);
-                console.log("W2M: ", nuevoEstado)
+            const data = await respuesta.json(); //Los formamos en un objeto json
+            //Aqui creamos una variable con arreglos y seran booleanos
+            console.log("Esta mal, no tenemos conexion con la placa", data)
+/*             if (dataSimulada.sensor === SENSORES.PM25) guardarLectura("PM2.5", data.pm25);
+            if (dataSimulada.sensor === SENSORES.TEMPERATURA) guardarLectura("Temperatura", data.temp);
+            if (dataSimulada.sensor === SENSORES.CO2) guardarLectura("CO2", data.co2); */
+            const nuevoEstado: Record<string, boolean> = {};
+            //Lo recorremos cada uno de estos
+            sensores.forEach ((s) =>{
+            nuevoEstado[s] = data[s] !== true  //Si hay un valor, encendido
+            });
+            setConectados(nuevoEstado);
+            console.log("W2M: ", nuevoEstado)
+            console.log("Prueba de Temperatura", data.pm25)
         } catch (error) { //Si ocurre un error, lo muestra como desconcetado
-        setConectados(sensores.reduce((acc, s) => ({ ...acc, [s]: false }), {}));
+        const sensores = [SENSORES.CO2, SENSORES.TEMPERATURA, SENSORES.PM25];
+        const dataSimulada = {
+        sensor: sensores[Math.floor(Math.random() * sensores.length)],
+        valor: Math.floor(Math.random() * 10000),
+        };
+
+        console.log("Ejemplo de data:", dataSimulada);
         }
     };
 
-    //useEffect para correr la verificacion inicial y cada intervalo
-
     useEffect(()=>{
-        verificarConexion();    //Ejecutamos la funcion anterior
+        verificarConexion();  
         const intervalo = setInterval(verificarConexion, intervaloMs) //Funcion incorporada(B-I)
         return () => clearInterval(intervalo);
-    }, [url, intervaloMs]) //Array con dependencias para controlar la ejecucion del efecto
+    }, [url, intervaloMs]) 
 
     console.log("lol: ", conectados )
-return conectados;
-//El hook devuelve el booleando 'conectado', para usarlo en cualquier componente del proyetco
+    return conectados;
 }

@@ -27,5 +27,5 @@ const firebaseConfig = {
 //Providers
 const googleProvider = new GoogleAuthProvider();
 const facebookProvider = new FacebookAuthProvider();
-export {auth, googleProvider, facebookProvider, signInWithPopup, getFirestore};
+export { auth, googleProvider, facebookProvider, signInWithPopup, getFirestore, app };
 export const db = getFirestore(app);

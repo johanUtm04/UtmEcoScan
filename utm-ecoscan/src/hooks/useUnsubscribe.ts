@@ -1,19 +1,18 @@
-import { useEffect, useState } from "react";    //Importacion efectos y estado--
-import { onUserStateChanged } from "../ui";     //Funcion externa de firebase (funciona como AuthListener)--
+import { useEffect, useState } from "react";   
+import { onUserStateChanged } from "../ui";    
 
 export function useAuthListener (){
     const [usuario, setUsuario] = useState<any>(null);
     const [loading, setLoading] = useState (true);
 
     useEffect (() => {
-        //Funcion callback. Lee al usuario y altera estos valores en las variable de estado--
+        //🟢Funcion para tomar el nombre del usuario actual, y activar barra de carga
         const unsubscribe = onUserStateChanged((currentUser) =>{
             setUsuario(currentUser);
             setLoading(false);
         });
-        //Abandona el efecto una ves sucede--
         return () => unsubscribe();
     },[]);
-    //Devuelve las variables de estado--
+    //🟢Si o si se devuelven estas variables cada que se llama useAuthListener
     return {usuario, loading};
 }
